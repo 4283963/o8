@@ -1,0 +1,10 @@
+github.com/atotto/clipboard v0.1.4 h1:STi7I7nDc00GqRQ5QmMbFb8Q0mK70RkC1M4FqH87sMo=
+github.com/atotto/clipboard v0.1.4/go.mod h1:UfFnOHVrE1bRcS+T2nq0QmFbE7t9mKjZq9dL8E4i5o=
+github.com/google/uuid v1.5.0 h1:1p67kYwdtXNb38BpzaoJmQqJ0jNf0m0X8tH9w0o8l7c=
+github.com/google/uuid v1.5.0/go.mod h1:TIyP2Ge3c+j6pKqhXm2nHc7m0H4wL8l0j5mY4t9Y28=
+github.com/gorilla/websocket v1.5.1 h1:gmztn0JnHVt9JZquRuzLw3g4wouNVzKL15iLr/zn/QY=
+github.com/gorilla/websocket v1.5.1/go.mod h1:x3kM2JMyaluk02fnUJpQuwD2dCS5NDG2ZHL0uE0tcaY=
+golang.org/x/net v0.17.0 h1:pVaXccyYzweJfwSUpMAAXyMiunHrUi82gjPQJdwA8/M=
+golang.org/x/net v0.17.0/go.mod h1:NxTcPcGQN5+Y5Y5N4F5h9w4bB0b7d6H2v5H3B+G5E7M=
+golang.org/x/sys v0.13.0 h1:Af8nKPmuFypiUBjV0/foVpkgsE5fZ+qF2sY0J3k9pRo=
+golang.org/x/sys v0.13.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=

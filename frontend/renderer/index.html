@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clip-Sync</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="title">
+        <span class="icon">📋</span>
+        <span>Clip-Sync</span>
+      </div>
+      <div class="actions">
+        <button class="icon-btn" id="refreshBtn" title="刷新">🔄</button>
+        <button class="icon-btn" id="hideBtn" title="隐藏">—</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="history">剪贴板历史</button>
+      <button class="tab" data-tab="privacy">隐私模式</button>
+      <button class="tab" data-tab="peers">设备列表</button>
+      <button class="tab" data-tab="settings">设置</button>
+    </div>
+
+    <div class="content">
+      <div class="tab-content active" id="historyTab">
+        <div class="filter-bar">
+          <select id="categoryFilter">
+            <option value="all">全部分类</option>
+            <option value="uncategorized">未分类</option>
+            <option value="work">工作</option>
+            <option value="personal">个人</option>
+            <option value="code">代码</option>
+          </select>
+          <input type="text" id="searchInput" placeholder="搜索...">
+        </div>
+        <div class="clipboard-list" id="clipboardList">
+          <div class="loading">加载中...</div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="privacyTab">
+        <div class="privacy-stats">
+          <div class="stat-item">
+            <span class="stat-icon">🔒</span>
+            <div class="stat-info">
+              <div class="stat-value" id="privateCount">0</div>
+              <div class="stat-label">已拦截隐私内容</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon">📋</span>
+            <div class="stat-info">
+              <div class="stat-value" id="totalRules">0</div>
+              <div class="stat-label">隐私规则总数</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="privacy-actions">
+          <button class="btn-primary" id="addRuleBtn">+ 添加规则</button>
+          <button class="btn-danger" id="clearPrivateBtn">清空隐私内容</button>
+        </div>
+
+        <div class="rules-list" id="rulesList">
+          <div class="loading">加载中...</div>
+        </div>
+
+        <div class="rule-form" id="ruleForm" style="display: none;">
+          <div class="form-header">
+            <span>添加隐私规则</span>
+            <button class="icon-btn" id="closeFormBtn">✕</button>
+          </div>
+          <div class="form-body">
+            <div class="form-item">
+              <label>规则名称</label>
+              <input type="text" id="ruleNameInput" placeholder="例如：银行卡号">
+            </div>
+            <div class="form-item">
+              <label>正则表达式</label>
+              <input type="text" id="rulePatternInput" placeholder="例如：\\b([1-9]{1}\\d{14,18})\\b">
+            </div>
+            <div class="form-item">
+              <label>描述</label>
+              <input type="text" id="ruleDescInput" placeholder="规则描述">
+            </div>
+            <div class="form-item checkbox-item">
+              <input type="checkbox" id="ruleEnabledInput" checked>
+              <label for="ruleEnabledInput">启用</label>
+            </div>
+          </div>
+          <div class="form-footer">
+            <button class="btn-primary" id="saveRuleBtn">保存</button>
+            <button class="btn-secondary" id="cancelRuleBtn">取消</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="peersTab">
+        <div class="peers-list" id="peersList">
+          <div class="loading">加载中...</div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="settingsTab">
+        <div class="settings">
+          <div class="settings-section">
+            <div class="section-title">端口配置</div>
+            <div class="setting-item">
+              <label>API 端口</label>
+              <input type="number" id="apiPortInput" value="9528" min="1" max="65535">
+            </div>
+            <div class="setting-item">
+              <label>同步端口</label>
+              <input type="number" id="syncPortInput" value="9527" min="1" max="65535">
+            </div>
+            <div class="setting-item">
+              <label>广播端口</label>
+              <input type="number" id="broadcastPortInput" value="9529" min="1" max="65535">
+            </div>
+            <button class="btn-primary" id="applyPorts">应用端口配置</button>
+            <div class="port-hint" id="portHint"></div>
+          </div>
+
+          <div class="settings-section">
+            <div class="section-title">其他设置</div>
+            <div class="setting-item">
+              <label>API 地址</label>
+              <input type="text" id="apiBaseInput" value="http://localhost:9528">
+            </div>
+            <div class="setting-item">
+              <label>加密密钥</label>
+              <input type="text" id="passwordInput" placeholder="clip-sync-default-key">
+            </div>
+            <button class="btn-primary" id="saveSettings">保存设置</button>
+            <button class="btn-danger" id="clearHistory">清空历史</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="statusText">未连接</span>
+      <span class="dot" id="statusDot"></span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
